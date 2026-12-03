@@ -1,0 +1,21 @@
+{
+ "creation": "2026-11-21 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "modified": "2026-11-21 15:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Patients Waiting",
+ "owner": "Administrator",
+ "label": "Patients Waiting",
+ "document_type": "HMS Queue Entry",
+ "function": "Count",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Hospital Management",
+ "type": "Document Type",
+ "filters_json": "[[\"HMS Queue Entry\", \"status\", \"in\", [\"Waiting\", \"Called\"]]]",
+ "dynamic_filters_json": "[[\"HMS Queue Entry\", \"queue_date\", \"=\", \"frappe.datetime.get_today()\"]]",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily"
+}

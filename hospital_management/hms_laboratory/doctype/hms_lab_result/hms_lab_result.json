@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "creation": "2026-11-21 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lab_order",
+  "lab_order_item",
+  "patient",
+  "patient_name",
+  "result_datetime",
+  "column_break_main",
+  "entered_by",
+  "verified_by",
+  "verified_at",
+  "status",
+  "report_file",
+  "section_result_values",
+  "result_values"
+ ],
+ "fields": [
+  {
+   "fieldname": "lab_order",
+   "fieldtype": "Link",
+   "label": "Lab Order",
+   "options": "HMS Lab Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lab_order_item",
+   "fieldtype": "Data",
+   "label": "Lab Order Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "HMS Patient",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "fetch_from": "lab_order.patient",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "read_only": 1,
+   "fetch_from": "patient.patient_name",
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "result_datetime",
+   "fieldtype": "Datetime",
+   "label": "Result Datetime",
+   "reqd": 1,
+   "default": "now",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "entered_by",
+   "fieldtype": "Link",
+   "label": "Entered By",
+   "options": "User",
+   "reqd": 1,
+   "default": "__user"
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_at",
+   "fieldtype": "Datetime",
+   "label": "Verified At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nEntered\nVerified\nReleased\nAmended",
+   "default": "Draft",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "report_file",
+   "fieldtype": "Attach",
+   "label": "Report File"
+  },
+  {
+   "fieldname": "section_result_values",
+   "fieldtype": "Section Break",
+   "label": "Result Values"
+  },
+  {
+   "fieldname": "result_values",
+   "fieldtype": "Table",
+   "label": "Result Values",
+   "options": "HMS Lab Result Parameter",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HMS Laboratory",
+ "name": "HMS Lab Result",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HMS Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Lab Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Lab Verifier",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Doctor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 0
+  },
+  {
+   "role": "Consultant",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 0
+  },
+  {
+   "role": "Nurse",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 0
+  },
+  {
+   "role": "Hospital Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "LABRES-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "track_changes": 1,
+ "allow_import": 1,
+ "title_field": "patient_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "patient_name"
+}

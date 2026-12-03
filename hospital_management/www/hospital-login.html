@@ -1,0 +1,152 @@
+{% extends "templates/base.html" %}
+{% block title %}Sign in · {{ hospitals|map(attribute="hospital_name")|join(" & ") or "Hospital" }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/assets/hospital_management/css/portal.css">
+<div class="hp-body">
+<div class="hl-wrap">
+	<section class="hl-brand">
+		<div class="hl-logo"><img src="/assets/hospital_management/images/hms-logo.svg" alt="">Patient &amp; Staff Portal</div>
+		<div class="hl-hero">
+			<h1>Your health,<br>connected.</h1>
+			<p>Book appointments, see released lab reports, prescriptions and bills — securely, from anywhere.</p>
+			<div class="hl-hospitals">
+				{% for h in hospitals %}
+				<div class="hl-hospital"><span>{{ h.hospital_name[:1] }}</span>
+					<div>{{ h.hospital_name }}<small>{{ h.branches|map(attribute="branch_name")|join(" · ") }}</small></div></div>
+				{% endfor %}
+			</div>
+			<div class="hl-features">
+				<div>Online appointments</div><div>Released lab reports</div>
+				<div>Prescriptions</div><div>Bills &amp; receipts</div>
+				<div>Discharge summaries</div><div>Consent management</div>
+			</div>
+		</div>
+		<div class="hl-foot">Your records are private. Never share your password.</div>
+	</section>
+
+	<section class="hl-panel">
+		<div class="hl-card">
+			<h2 id="hl-title">Welcome back</h2>
+			<p class="hl-sub" id="hl-sub">Sign in to continue to your account.</p>
+			{% if registration %}
+			<div class="hl-tabs"><button class="active" data-tab="login">Sign in</button><button data-tab="register">New patient</button></div>
+			{% endif %}
+			<div id="hl-msg"></div>
+
+			<form id="hl-login" autocomplete="on">
+				<div class="hp-field"><label for="usr">Email</label>
+					<input class="hp-input" id="usr" name="usr" autocomplete="username" required placeholder="you@example.com"></div>
+				<div class="hp-field"><label for="pwd">Password</label>
+					<div class="hp-pass"><input class="hp-input" id="pwd" name="pwd" type="password" autocomplete="current-password" required placeholder="••••••••">
+					<button type="button" data-toggle="pwd">Show</button></div></div>
+				<button class="hp-btn hp-btn-primary hp-block" type="submit">Sign in</button>
+				<div class="hl-links"><a href="/login#forgot">Forgot password?</a><span>Staff &amp; patients</span></div>
+			</form>
+
+			{% if registration %}
+			<form id="hl-register" class="hp-hidden" autocomplete="on">
+				<div class="hp-field"><label>Full name</label><input class="hp-input" name="full_name" required autocomplete="name"></div>
+				<div class="hp-row">
+					<div class="hp-field"><label>Mobile</label><input class="hp-input" name="mobile" required inputmode="tel" pattern="\+?[0-9 \-]{7,15}" autocomplete="tel"></div>
+					<div class="hp-field"><label>Date of birth</label><input class="hp-input" name="date_of_birth" type="date"></div>
+				</div>
+				<div class="hp-row">
+					<div class="hp-field"><label>Sex</label><select class="hp-input" name="sex" required>
+						<option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+					<div class="hp-field"><label>Hospital</label><select class="hp-input" name="branch" required>
+						{% for h in hospitals %}{% for b in h.branches %}<option value="{{ b.name }}">{{ h.hospital_name }}{% if h.branches|length > 1 %} – {{ b.branch_name }}{% endif %}</option>{% endfor %}{% endfor %}
+					</select></div>
+				</div>
+				<div class="hp-field"><label>Email</label><input class="hp-input" name="email" type="email" required autocomplete="email"></div>
+				<div class="hp-field"><label>Create password</label>
+					<div class="hp-pass"><input class="hp-input" id="reg-pwd" name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters">
+					<button type="button" data-toggle="reg-pwd">Show</button></div></div>
+				<label class="hp-check"><input type="checkbox" required> I confirm these details are mine and agree to the hospital's privacy policy.</label>
+				<button class="hp-btn hp-btn-primary hp-block" type="submit">Create account</button>
+			</form>
+			{% endif %}
+		</div>
+	</section>
+</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(() => {
+	const $ = (s) => document.querySelector(s);
+	const msg = (text, ok) => ($("#hl-msg").innerHTML = text ? `<div class="hp-alert ${ok ? "hp-alert-ok" : "hp-alert-error"}">${text}</div>` : "");
+	const esc = (t) => String(t || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+	function errorText(json, fallback) {
+		try {
+			if (json._server_messages) {
+				return JSON.parse(json._server_messages).map((m) => JSON.parse(m).message).join("<br>");
+			}
+		} catch (e) {}
+		return esc(json.message || fallback);
+	}
+	async function api(method, data, httpMethod = "POST") {
+		const res = await fetch(`/api/method/${method}`, {
+			method: httpMethod,
+			headers: { "Content-Type": "application/json", Accept: "application/json", "X-Frappe-CSRF-Token": (window.frappe && frappe.csrf_token) || "" },
+			body: httpMethod === "POST" ? JSON.stringify(data || {}) : undefined,
+		});
+		const json = await res.json().catch(() => ({}));
+		if (!res.ok) throw json;
+		return json;
+	}
+	async function login(usr, pwd) {
+		await api("login", { usr, pwd });
+		const next = new URLSearchParams(location.search).get("redirect-to");
+		const r = await api("hospital_management.portal.post_login_route", null, "GET");
+		location.href = next && next.startsWith("/") ? next : r.message;
+	}
+
+	document.querySelectorAll("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
+		const input = document.getElementById(b.dataset.toggle);
+		input.type = input.type === "password" ? "text" : "password";
+		b.textContent = input.type === "password" ? "Show" : "Hide";
+	}));
+	document.querySelectorAll(".hl-tabs button").forEach((b) => b.addEventListener("click", () => {
+		document.querySelectorAll(".hl-tabs button").forEach((x) => x.classList.toggle("active", x === b));
+		const reg = b.dataset.tab === "register";
+		$("#hl-login").classList.toggle("hp-hidden", reg);
+		$("#hl-register").classList.toggle("hp-hidden", !reg);
+		$("#hl-title").textContent = reg ? "Create your account" : "Welcome back";
+		$("#hl-sub").textContent = reg ? "Register once to book appointments and see your reports." : "Sign in to continue to your account.";
+		msg("");
+	}));
+
+	$("#hl-login").addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const btn = e.target.querySelector("button[type=submit]");
+		btn.disabled = true; msg("");
+		try {
+			await login(e.target.usr.value.trim(), e.target.pwd.value);
+		} catch (err) {
+			msg(err.message === "Invalid login credentials" || !err.message ? "Incorrect email or password." : errorText(err, "Sign in failed"));
+			btn.disabled = false;
+		}
+	});
+
+	const reg = $("#hl-register");
+	reg && reg.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const btn = e.target.querySelector("button[type=submit]");
+		const data = Object.fromEntries(new FormData(e.target).entries());
+		btn.disabled = true; msg("");
+		try {
+			await api("hospital_management.portal.register", data);
+			msg("Account created. Signing you in…", true);
+			await login(data.email, data.password);
+		} catch (err) {
+			msg(errorText(err, "Registration failed"));
+			btn.disabled = false;
+		}
+	});
+})();
+</script>
+{% endblock %}

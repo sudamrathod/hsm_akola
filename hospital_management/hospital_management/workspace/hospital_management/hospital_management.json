@@ -1,0 +1,932 @@
+{
+ "creation": "2026-11-21 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-11-21 15:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Hospital Management",
+ "owner": "Administrator",
+ "app": "hospital_management",
+ "charts": [
+  {
+   "chart_name": "Appointments Trend",
+   "label": "Appointments Trend"
+  },
+  {
+   "chart_name": "Bed Status",
+   "label": "Bed Status"
+  },
+  {
+   "chart_name": "Admissions Trend",
+   "label": "Admissions Trend"
+  },
+  {
+   "chart_name": "Encounters by Type",
+   "label": "Encounters by Type"
+  }
+ ],
+ "content": "[{\"id\": \"hms001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Hospital at a glance</b></span>\", \"col\": 12}}, {\"id\": \"hms002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Patients\", \"col\": 3}}, {\"id\": \"hms003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Today's Appointments\", \"col\": 3}}, {\"id\": \"hms004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Patients Waiting\", \"col\": 3}}, {\"id\": \"hms005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inpatients\", \"col\": 3}}, {\"id\": \"hms006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Beds\", \"col\": 3}}, {\"id\": \"hms007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Lab Orders\", \"col\": 3}}, {\"id\": \"hms008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unbilled Charges\", \"col\": 3}}, {\"id\": \"hms009\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Blood Units Available\", \"col\": 3}}, {\"id\": \"hms010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick actions</b></span>\", \"col\": 12}}, {\"id\": \"hms011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hospital Dashboard\", \"col\": 3}}, {\"id\": \"hms012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Register Patient\", \"col\": 3}}, {\"id\": \"hms013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Book Appointment\", \"col\": 3}}, {\"id\": \"hms014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Today's Queue\", \"col\": 3}}, {\"id\": \"hms015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admit Patient\", \"col\": 3}}, {\"id\": \"hms016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Orders\", \"col\": 3}}, {\"id\": \"hms017\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pharmacy\", \"col\": 3}}, {\"id\": \"hms018\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Billing\", \"col\": 3}}, {\"id\": \"hms019\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Trends</b></span>\", \"col\": 12}}, {\"id\": \"hms020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Appointments Trend\", \"col\": 6}}, {\"id\": \"hms021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Bed Status\", \"col\": 6}}, {\"id\": \"hms022\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Admissions Trend\", \"col\": 6}}, {\"id\": \"hms023\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Encounters by Type\", \"col\": 6}}, {\"id\": \"hms024\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"hms025\", \"type\": \"card\", \"data\": {\"card_name\": \"Hospitals & Portal\", \"col\": 4}}, {\"id\": \"hms026\", \"type\": \"card\", \"data\": {\"card_name\": \"Front Office\", \"col\": 4}}, {\"id\": \"hms027\", \"type\": \"card\", \"data\": {\"card_name\": \"Clinical\", \"col\": 4}}, {\"id\": \"hms028\", \"type\": \"card\", \"data\": {\"card_name\": \"IPD & Nursing\", \"col\": 4}}, {\"id\": \"hms029\", \"type\": \"card\", \"data\": {\"card_name\": \"Diagnostics\", \"col\": 4}}, {\"id\": \"hms030\", \"type\": \"card\", \"data\": {\"card_name\": \"Operation Theatre\", \"col\": 4}}, {\"id\": \"hms031\", \"type\": \"card\", \"data\": {\"card_name\": \"Pharmacy & Billing\", \"col\": 4}}, {\"id\": \"hms032\", \"type\": \"card\", \"data\": {\"card_name\": \"Insurance\", \"col\": 4}}, {\"id\": \"hms033\", \"type\": \"card\", \"data\": {\"card_name\": \"Blood Bank & Ambulance\", \"col\": 4}}, {\"id\": \"hms034\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 4}}, {\"id\": \"hms035\", \"type\": \"card\", \"data\": {\"card_name\": \"Staff & Equipment\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "hospital",
+ "is_hidden": 0,
+ "label": "Hospital Management",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Hospitals & Portal",
+   "icon": "hospital",
+   "hidden": 0,
+   "link_count": 3,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Hospital",
+   "link_to": "HMS Hospital",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Branch",
+   "link_to": "HMS Hospital Branch",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Settings",
+   "link_to": "HMS Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Front Office",
+   "icon": "users",
+   "hidden": 0,
+   "link_count": 5,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Patient",
+   "link_to": "HMS Patient",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Appointment",
+   "link_to": "HMS Appointment",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Queue Entry",
+   "link_to": "HMS Queue Entry",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Doctor Schedule",
+   "link_to": "HMS Doctor Schedule",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Patient Consent",
+   "link_to": "HMS Patient Consent",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Clinical",
+   "icon": "stethoscope",
+   "hidden": 0,
+   "link_count": 7,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Encounter",
+   "link_to": "HMS Encounter",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Patient Vital",
+   "link_to": "HMS Patient Vital",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Prescription",
+   "link_to": "HMS Prescription",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Allergy",
+   "link_to": "HMS Allergy",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Medical History",
+   "link_to": "HMS Medical History",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Procedure Record",
+   "link_to": "HMS Procedure Record",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Clinical Progress Note",
+   "link_to": "HMS Clinical Progress Note",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "IPD & Nursing",
+   "icon": "bed",
+   "hidden": 0,
+   "link_count": 7,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Admission",
+   "link_to": "HMS Admission",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Bed Transfer",
+   "link_to": "HMS Bed Transfer",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Nursing Note",
+   "link_to": "HMS Nursing Note",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Medication Administration",
+   "link_to": "HMS Medication Administration",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Nursing Handover",
+   "link_to": "HMS Nursing Handover",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Intake Output Entry",
+   "link_to": "HMS Intake Output Entry",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Discharge Summary",
+   "link_to": "HMS Discharge Summary",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Diagnostics",
+   "icon": "flask-conical",
+   "hidden": 0,
+   "link_count": 5,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Lab Order",
+   "link_to": "HMS Lab Order",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Lab Sample",
+   "link_to": "HMS Lab Sample",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Lab Result",
+   "link_to": "HMS Lab Result",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Radiology Order",
+   "link_to": "HMS Radiology Order",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Radiology Report",
+   "link_to": "HMS Radiology Report",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Operation Theatre",
+   "icon": "scissors",
+   "hidden": 0,
+   "link_count": 2,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "OT Booking",
+   "link_to": "HMS OT Booking",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Surgery Record",
+   "link_to": "HMS Surgery Record",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Pharmacy & Billing",
+   "icon": "receipt",
+   "hidden": 0,
+   "link_count": 5,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Pharmacy Dispense",
+   "link_to": "HMS Pharmacy Dispense",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Charge",
+   "link_to": "HMS Hospital Charge",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Billing Estimate",
+   "link_to": "HMS Billing Estimate",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Payment Entry",
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Insurance",
+   "icon": "shield-check",
+   "hidden": 0,
+   "link_count": 4,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Pre Authorization",
+   "link_to": "HMS Pre Authorization",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Insurance Claim",
+   "link_to": "HMS Insurance Claim",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Insurance Provider",
+   "link_to": "HMS Insurance Provider",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "TPA",
+   "link_to": "HMS TPA",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Blood Bank & Ambulance",
+   "icon": "droplet",
+   "hidden": 0,
+   "link_count": 7,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Donor",
+   "link_to": "HMS Donor",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Blood Unit",
+   "link_to": "HMS Blood Unit",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Blood Issue",
+   "link_to": "HMS Blood Issue",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Transfusion Reaction",
+   "link_to": "HMS Transfusion Reaction",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Ambulance",
+   "link_to": "HMS Ambulance",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Ambulance Booking",
+   "link_to": "HMS Ambulance Booking",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Ambulance Trip",
+   "link_to": "HMS Ambulance Trip",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Masters",
+   "icon": "database",
+   "hidden": 0,
+   "link_count": 14,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Department",
+   "link_to": "HMS Department",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Specialty",
+   "link_to": "HMS Specialty",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Practitioner",
+   "link_to": "HMS Healthcare Practitioner",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Referral Source",
+   "link_to": "HMS Referral Source",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Service Item",
+   "link_to": "HMS Service Item",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Tariff Schedule",
+   "link_to": "HMS Tariff Schedule",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Diagnosis",
+   "link_to": "HMS Diagnosis",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Procedure",
+   "link_to": "HMS Procedure",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Ward",
+   "link_to": "HMS Ward",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Room",
+   "link_to": "HMS Room",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Bed",
+   "link_to": "HMS Bed",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Lab Test",
+   "link_to": "HMS Lab Test",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Lab Parameter",
+   "link_to": "HMS Lab Parameter",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Operation Theatre",
+   "link_to": "HMS Operation Theatre",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Staff & Equipment",
+   "icon": "briefcase",
+   "hidden": 0,
+   "link_count": 3,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_type": "DocType"
+  },
+  {
+   "type": "Link",
+   "label": "Duty Roster",
+   "link_to": "HMS Duty Roster",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Equipment Service Log",
+   "link_to": "HMS Equipment Service Log",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Settings",
+   "link_to": "HMS Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": ""
+  }
+ ],
+ "module": "Hospital Management",
+ "number_cards": [
+  {
+   "label": "Active Patients",
+   "number_card_name": "Active Patients"
+  },
+  {
+   "label": "Today's Appointments",
+   "number_card_name": "Today's Appointments"
+  },
+  {
+   "label": "Patients Waiting",
+   "number_card_name": "Patients Waiting"
+  },
+  {
+   "label": "Inpatients",
+   "number_card_name": "Inpatients"
+  },
+  {
+   "label": "Available Beds",
+   "number_card_name": "Available Beds"
+  },
+  {
+   "label": "Pending Lab Orders",
+   "number_card_name": "Pending Lab Orders"
+  },
+  {
+   "label": "Unbilled Charges",
+   "number_card_name": "Unbilled Charges"
+  },
+  {
+   "label": "Blood Units Available",
+   "number_card_name": "Blood Units Available"
+  }
+ ],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "label": "Hospital Dashboard",
+   "type": "Page",
+   "link_to": "hms-dashboard",
+   "color": "#0EA5E9",
+   "doc_view": ""
+  },
+  {
+   "label": "Register Patient",
+   "type": "DocType",
+   "link_to": "HMS Patient",
+   "color": "#10B981",
+   "doc_view": "New"
+  },
+  {
+   "label": "Book Appointment",
+   "type": "DocType",
+   "link_to": "HMS Appointment",
+   "color": "#6366F1",
+   "doc_view": "New"
+  },
+  {
+   "label": "Today's Queue",
+   "type": "DocType",
+   "link_to": "HMS Queue Entry",
+   "color": "#F59E0B",
+   "doc_view": "",
+   "stats_filter": "[[\"HMS Queue Entry\", \"status\", \"=\", \"Waiting\"]]"
+  },
+  {
+   "label": "Admit Patient",
+   "type": "DocType",
+   "link_to": "HMS Admission",
+   "color": "#EF4444",
+   "doc_view": "New"
+  },
+  {
+   "label": "Lab Orders",
+   "type": "DocType",
+   "link_to": "HMS Lab Order",
+   "color": "#8B5CF6",
+   "doc_view": ""
+  },
+  {
+   "label": "Pharmacy",
+   "type": "DocType",
+   "link_to": "HMS Pharmacy Dispense",
+   "color": "#14B8A6",
+   "doc_view": ""
+  },
+  {
+   "label": "Billing",
+   "type": "DocType",
+   "link_to": "HMS Hospital Charge",
+   "color": "#EC4899",
+   "doc_view": ""
+  }
+ ],
+ "title": "Hospital Management",
+ "type": "Workspace"
+}

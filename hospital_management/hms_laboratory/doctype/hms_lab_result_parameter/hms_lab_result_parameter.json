@@ -1,0 +1,69 @@
+{
+ "actions": [],
+ "creation": "2026-11-21 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "parameter_name",
+  "result_value",
+  "unit",
+  "reference_range",
+  "abnormal_flag",
+  "is_critical"
+ ],
+ "fields": [
+  {
+   "fieldname": "parameter_name",
+   "fieldtype": "Data",
+   "label": "Parameter Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "result_value",
+   "fieldtype": "Data",
+   "label": "Result Value",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_range",
+   "fieldtype": "Data",
+   "label": "Reference Range",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "abnormal_flag",
+   "fieldtype": "Check",
+   "label": "Abnormal Flag",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_critical",
+   "fieldtype": "Check",
+   "label": "Is Critical",
+   "default": "0",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HMS Laboratory",
+ "name": "HMS Lab Result Parameter",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

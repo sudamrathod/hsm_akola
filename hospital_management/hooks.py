@@ -25,8 +25,8 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/hospital_management/css/hospital_management.css"
-# app_include_js = "/assets/hospital_management/js/hospital_management.js"
+app_include_css = "/assets/hospital_management/css/hms.css"
+app_include_js = "/assets/hospital_management/js/hms.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/hospital_management/css/hospital_management.css"
@@ -85,8 +85,8 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "hospital_management.install.before_install"
-# after_install = "hospital_management.install.after_install"
+before_install = "hospital_management.install.before_install"
+after_install = "hospital_management.install.after_install"
 
 # Uninstallation
 # ------------
@@ -256,3 +256,22 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# --- Hospital Management -----------------------------------------------------
+scheduler_events = {"daily": ["hospital_management.tasks.daily"]}
+
+add_to_apps_screen = [
+	{
+		"name": "hospital_management",
+		"logo": "/assets/hospital_management/images/hms-logo.svg",
+		"title": "Hospital",
+		"route": "/desk/hms-dashboard",
+	}
+]
+
+# patient portal (Section 20)
+role_home_page = {"Patient Portal User": "patient-portal"}
+website_route_rules = [
+	{"from_route": "/patient-portal", "to_route": "patient_portal"},
+	{"from_route": "/patient-portal/print", "to_route": "patient_portal/print"},
+]

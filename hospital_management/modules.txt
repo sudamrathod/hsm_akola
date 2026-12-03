@@ -1,1 +1,22 @@
 Hospital Management
+HMS Setup
+HMS Billing Setup
+HMS Patient Management
+HMS Clinical
+HMS Appointments
+HMS Clinical Masters
+HMS IPD Masters
+HMS IPD
+HMS Nursing
+HMS Laboratory Masters
+HMS Laboratory
+HMS Radiology
+HMS OT Masters
+HMS Operation Theatre
+HMS Pharmacy
+HMS Billing
+HMS Insurance
+HMS Blood Bank
+HMS Ambulance
+HMS Staff and HRMS
+HMS Equipment

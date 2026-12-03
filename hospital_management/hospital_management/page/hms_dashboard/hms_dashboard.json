@@ -1,0 +1,54 @@
+{
+ "creation": "2026-11-21 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-11-21 15:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "hms-dashboard",
+ "owner": "Administrator",
+ "content": null,
+ "module": "Hospital Management",
+ "page_name": "hms-dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HMS Administrator"
+  },
+  {
+   "role": "Hospital Manager"
+  },
+  {
+   "role": "Receptionist"
+  },
+  {
+   "role": "Appointment Desk"
+  },
+  {
+   "role": "Doctor"
+  },
+  {
+   "role": "Consultant"
+  },
+  {
+   "role": "Nurse"
+  },
+  {
+   "role": "Nursing Supervisor"
+  },
+  {
+   "role": "Billing Executive"
+  },
+  {
+   "role": "Auditor"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Hospital Dashboard",
+ "icon": "hospital"
+}

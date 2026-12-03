@@ -1,0 +1,132 @@
+/* Hospital Management – design layer. Uses Frappe theme variables so light & dark both work. */
+:root {
+	--hms-primary: #0e7490;
+	--hms-primary-2: #2563eb;
+	--hms-radius: 14px;
+	--hms-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* ---------- dashboard page ---------- */
+.hms-dash { padding: 4px 0 32px; transition: opacity 0.2s; }
+.hms-dash.hms-loading { opacity: 0.55; }
+
+.hms-hero {
+	display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+	padding: 26px 28px; border-radius: 18px; color: #fff; margin-bottom: 18px;
+	background: radial-gradient(1200px 300px at 0% 0%, rgba(255,255,255,0.18), transparent 60%),
+		linear-gradient(120deg, #0e7490 0%, #2563eb 55%, #7c3aed 100%);
+	box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+}
+.hms-hero h2 { color: #fff; margin: 6px 0 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.hms-hero p { margin: 0; opacity: 0.85; }
+.hms-hero-date { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; opacity: 0.9;
+	background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 99px; }
+.hms-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hms-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.35);
+	background: rgba(255,255,255,0.14); color: #fff; padding: 7px 14px; border-radius: 99px; font-weight: 600;
+	font-size: 13px; backdrop-filter: blur(4px); transition: background 0.15s, transform 0.15s; }
+.hms-pill:hover { background: #fff; color: #1d4ed8; transform: translateY(-1px); }
+
+.hms-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.hms-kpi { display: flex; gap: 14px; align-items: center; padding: 16px 18px; background: var(--card-bg);
+	border: 1px solid var(--border-color); border-radius: var(--hms-radius); box-shadow: var(--hms-shadow);
+	cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.hms-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+.hms-kpi-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+.hms-kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.hms-kpi-value { font-size: 24px; font-weight: 700; color: var(--heading-color); line-height: 1.2; }
+.hms-kpi-sub { font-size: 11.5px; color: var(--text-light); }
+.hms-c-blue { background: #dbeafe; color: #1d4ed8; }
+.hms-c-orange { background: #ffedd5; color: #c2410c; }
+.hms-c-purple { background: #ede9fe; color: #6d28d9; }
+.hms-c-red { background: #fee2e2; color: #b91c1c; }
+.hms-c-teal { background: #ccfbf1; color: #0f766e; }
+.hms-c-pink { background: #fce7f3; color: #be185d; }
+
+.hms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hms-span-2 { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 1100px) { .hms-grid { grid-template-columns: 1fr 1fr; } .hms-span-2 { grid-column: span 2; grid-row: auto; } }
+@media (max-width: 720px) { .hms-grid { grid-template-columns: 1fr; } .hms-span-2 { grid-column: auto; } }
+
+.hms-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--hms-radius);
+	padding: 16px 18px; box-shadow: var(--hms-shadow); min-width: 0; }
+.hms-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.hms-card-head h4 { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 15px; font-weight: 700; color: var(--heading-color); }
+.hms-link { font-size: 12px; font-weight: 600; color: var(--hms-primary-2); cursor: pointer; }
+.hms-subhead { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 8px; }
+.hms-empty { color: var(--text-muted); font-size: 13px; padding: 18px; text-align: center; background: var(--subtle-fg);
+	border-radius: 10px; }
+.hms-empty a { color: var(--hms-primary-2); cursor: pointer; font-weight: 600; }
+
+/* bed board */
+.hms-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); }
+.hms-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.hms-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.hms-ward { margin-bottom: 14px; }
+.hms-ward-title { font-weight: 600; font-size: 13px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; color: var(--text-color); }
+.hms-ward-count { margin-left: auto; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.hms-tag { font-size: 11px; padding: 1px 8px; border-radius: 99px; background: var(--subtle-fg); color: var(--text-muted); font-weight: 500; }
+.hms-beds { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.hms-bed { border-radius: 10px; padding: 8px 6px; text-align: center; cursor: pointer; border: 1px solid transparent;
+	display: flex; flex-direction: column; gap: 2px; transition: transform 0.12s; }
+.hms-bed:hover { transform: scale(1.04); }
+.hms-bed b { font-size: 13px; }
+.hms-bed small { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+.hms-bed-available { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.hms-bed-occupied { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+.hms-bed-reserved { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+.hms-bed-cleaning { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
+.hms-bed-maintenance { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+.hms-bed-blocked { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.hms-dot.hms-bed-available { background: #22c55e; } .hms-dot.hms-bed-occupied { background: #3b82f6; }
+.hms-dot.hms-bed-reserved { background: #8b5cf6; } .hms-dot.hms-bed-cleaning { background: #eab308; }
+.hms-dot.hms-bed-maintenance { background: #f97316; } .hms-dot.hms-bed-blocked { background: #ef4444; }
+
+/* queue */
+.hms-queue-row, .hms-ot { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px dashed var(--border-color); cursor: pointer; }
+.hms-queue-row:last-child, .hms-ot:last-child { border-bottom: 0; }
+.hms-queue-row:hover, .hms-ot:hover { background: var(--subtle-fg); border-radius: 8px; }
+.hms-token { min-width: 52px; text-align: center; font-weight: 800; font-size: 12px; padding: 5px 6px; border-radius: 8px;
+	background: linear-gradient(135deg, #0e7490, #2563eb); color: #fff; }
+.hms-queue-who, .hms-ot > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.hms-queue-who small, .hms-ot small { color: var(--text-muted); font-size: 11.5px; display: inline-flex; gap: 4px; align-items: center; }
+.hms-wait { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #dcfce7; color: #166534; }
+.hms-wait-orange { background: #ffedd5; color: #c2410c; } .hms-wait-red { background: #fee2e2; color: #b91c1c; }
+.hms-status { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--subtle-fg); color: var(--text-muted); white-space: nowrap; }
+.hms-st-waiting, .hms-st-requested, .hms-st-approved { background: #ffedd5; color: #c2410c; }
+.hms-st-called, .hms-st-in_consultation, .hms-st-in_progress, .hms-st-pre_op_ready { background: #dbeafe; color: #1d4ed8; }
+.hms-st-completed { background: #dcfce7; color: #166534; }
+.hms-ot-time { font-weight: 800; color: var(--hms-primary); min-width: 44px; }
+
+.hms-load { display: grid; grid-template-columns: 1fr 90px 40px; gap: 8px; align-items: center; font-size: 12.5px; margin-bottom: 6px; }
+.hms-load span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hms-bar { height: 7px; background: var(--subtle-fg); border-radius: 99px; overflow: hidden; }
+.hms-bar > div { height: 100%; background: linear-gradient(90deg, #22c55e, #0ea5e9); border-radius: 99px; }
+
+/* blood */
+.hms-blood { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hms-blood-tile { border-radius: 12px; padding: 10px 6px; text-align: center; background: #fee2e2; color: #991b1b;
+	display: flex; flex-direction: column; }
+.hms-blood-tile b { font-size: 15px; } .hms-blood-tile span { font-size: 20px; font-weight: 800; }
+.hms-blood-low { background: #ffedd5; color: #9a3412; }
+.hms-blood-out { background: var(--subtle-fg); color: var(--text-muted); }
+
+/* ---------- patient banner on forms ---------- */
+.hms-banner { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 14px 18px; margin: 4px 0 12px;
+	border-radius: var(--hms-radius); background: linear-gradient(120deg, rgba(14,116,144,0.08), rgba(37,99,235,0.08));
+	border: 1px solid var(--border-color); }
+.hms-banner-avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+	font-size: 18px; color: #fff; background: linear-gradient(135deg, #0e7490, #2563eb); overflow: hidden; flex-shrink: 0; }
+.hms-banner-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hms-banner-main { flex: 1; min-width: 200px; }
+.hms-banner-main h5 { margin: 0 0 4px; font-weight: 700; font-size: 16px; color: var(--heading-color); }
+.hms-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.hms-chip { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--card-bg);
+	border: 1px solid var(--border-color); color: var(--text-color); }
+.hms-chip-red { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.hms-chip-blue { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+.hms-chip-green { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.hms-banner-stats { display: flex; gap: 18px; }
+.hms-banner-stats div { text-align: center; }
+.hms-banner-stats b { display: block; font-size: 18px; color: var(--heading-color); }
+.hms-banner-stats small { font-size: 11px; color: var(--text-muted); }

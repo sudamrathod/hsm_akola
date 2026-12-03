@@ -1,0 +1,754 @@
+# Format
+# ## DocType | Module | naming (or child / single) | title_field | doctype flags
+# fieldname | Type | options | req(Y/N/C) | label (optional) | flags (ro,u,lv,sf,d:val,f:fetch)
+# Select options are separated by ", ". Check options = default.
+
+## HMS Hospital | Setup | HOSP-.#### | hospital_name
+hospital_name | Data | | Y | | lv
+company | Link | Company | Y | | lv,sf
+default_branch | Link | HMS Hospital Branch | N
+gstin | Data | | N | GSTIN
+email | Data | Email | N
+phone | Data | Phone | N
+address | Link | Address | N
+is_active | Check | 1 | Y | | sf
+
+## HMS Hospital Branch | Setup | BR-.#### | branch_name
+branch_name | Data | | Y | | lv
+hospital | Link | HMS Hospital | Y | | lv,sf
+company | Link | Company | Y | | f:hospital.company
+cost_center | Link | Cost Center | N
+address | Link | Address | N
+phone | Data | Phone | N
+default_warehouse | Link | Warehouse | N
+is_active | Check | 1 | Y | | sf
+gstin | Data | | N | GSTIN
+operating_hours | Small Text | | N
+
+## HMS Department | Setup | DEPT-.#### | department_name
+department_name | Data | | Y | | lv
+branch | Link | HMS Hospital Branch | Y | | lv,sf
+department_head | Link | HMS Healthcare Practitioner | N
+is_clinical | Check | 1 | Y
+is_active | Check | 1 | Y | | sf
+
+## HMS Specialty | Setup | SPEC-.#### | specialty_name
+specialty_name | Data | | Y | | lv
+specialty_code | Data | | N | | u,lv
+description | Small Text | | N
+is_active | Check | 1 | Y
+
+## HMS Healthcare Practitioner | Setup | DOC-.#### | practitioner_name
+practitioner_name | Data | | Y | | lv
+user | Link | User | N
+employee | Link | Employee | N
+registration_number | Data | | Y
+specialty | Link | HMS Specialty | Y | | lv,sf
+department | Link | HMS Department | Y | | lv,sf
+branch | Link | HMS Hospital Branch | Y | | sf
+consultation_item | Link | Item | N
+consultation_fee | Currency | | N | Default Consultation Fee
+is_active | Check | 1 | Y | | sf
+
+## HMS Referral Source | Setup | REF-.#### | source_name
+source_name | Data | | Y | | lv
+source_type | Select | Doctor, Hospital, Clinic, Self, Camp, Other | Y | | lv,sf
+contact_phone | Data | Phone | N
+is_active | Check | 1 | Y
+
+## HMS Settings | Setup | single |
+default_hospital | Link | HMS Hospital | Y
+default_branch | Link | HMS Hospital Branch | Y
+appointment_slot_minutes | Int | | Y | | d:15
+default_currency | Link | Currency | Y | | d:INR
+enable_patient_portal | Check | 0 | N
+enable_sms | Check | 0 | N | Enable SMS
+enable_whatsapp | Check | 0 | N | Enable WhatsApp
+patient_naming_series | Select | PAT-.YYYY.-.##### | Y | Default Patient Naming Series
+
+## HMS Service Item | Billing Setup | SRV-.#### | service_name
+service_name | Data | | Y | | lv
+service_code | Data | | Y | | u,lv
+erpnext_item | Link | Item | Y | ERPNext Item
+department | Link | HMS Department | N
+service_type | Select | Consultation, Bed, Procedure, Lab, Radiology, OT, Other | Y | | lv,sf
+is_active | Check | 1 | Y | | sf
+
+## HMS Tariff Schedule | Billing Setup | TARIFF-.#### | tariff_name
+tariff_name | Data | | Y | | lv
+company | Link | Company | Y
+branch | Link | HMS Hospital Branch | N | | sf
+valid_from | Date | | Y | | lv
+valid_to | Date | | N | | lv
+currency | Link | Currency | Y | | d:INR
+is_active | Check | 1 | Y | | sf
+tariff_items | Table | HMS Tariff Item | Y
+payer | Link | HMS Insurance Provider | N
+
+## HMS Tariff Item | Billing Setup | child |
+service_item | Link | HMS Service Item | Y | | lv
+item | Link | Item | Y | | lv
+rate | Currency | | Y | | lv
+minimum_qty | Float | | N | | lv
+
+## HMS Patient | Patient Management | PAT-.YYYY.-.##### | patient_name | image:photo
+patient_name | Data | | Y | | lv
+date_of_birth | Date | | N
+sex | Select | Male, Female, Other, Prefer not to say | Y | | lv,sf
+mobile | Data | Phone | Y | Mobile Number | lv
+email | Data | Email | N
+address | Small Text | | N
+blood_group | Select | A+, A-, B+, B-, AB+, AB-, O+, O-, Unknown | N | | sf
+emergency_contact_name | Data | | N
+emergency_contact_number | Data | Phone | N
+branch | Link | HMS Hospital Branch | Y | | sf
+registration_date | Datetime | | Y | | d:now
+consent_status | Select | Pending, Granted, Withdrawn | Y
+status | Select | Active, Inactive, Merged | Y | | sf
+patient_contacts | Table | HMS Patient Contact | N
+alternate_mobile | Data | Phone | N
+city | Data | | N
+state | Data | | N
+pincode | Data | | N
+preferred_language | Data | | N
+registration_source | Select | Walk-in, Appointment, Referral, Portal, Emergency, Other | N
+photo | Attach Image | | N
+linked_user | Link | User | N
+merged_into | Link | HMS Patient | N | | ro
+patient_documents | Table | HMS Patient Document | N
+customer | Link | Customer | N | ERPNext Customer | ro
+
+## HMS Patient Document | Patient Management | child |
+document_type | Select | Identity Proof, Insurance Card, Referral, Other | Y | | lv
+attachment | Attach | | Y | | lv
+verified_by | Link | User | N
+verified_on | Datetime | | N
+verification_status | Select | Pending, Verified, Rejected | Y | | lv
+remarks | Small Text | | N
+
+## HMS Patient Contact | Patient Management | child |
+relationship | Data | | N | | lv
+contact_name | Data | | Y | | lv
+phone | Data | Phone | Y | | lv
+is_emergency_contact | Check | 0 | N | | lv
+
+## HMS Patient Consent | Patient Management | CONSENT-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | lv,sf
+consent_purpose | Select | Treatment, Communication, Portal Access, Data Sharing, Other | Y | | lv,sf
+consent_status | Select | Granted, Declined, Withdrawn | Y | | lv,sf
+consent_version | Data | | Y
+consent_text | Text Editor | | Y
+captured_at | Datetime | | Y | | d:now
+captured_by | Link | User | Y | | d:__user
+capture_channel | Select | Desk, Portal, Paper, Other | Y
+
+## HMS Medical History | Clinical | MEDHIST-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | lv,sf
+history_type | Select | Past Illness, Surgery, Family History, Medication History, Other | Y | | lv,sf
+description | Small Text | | Y
+onset_date | Date | | N
+status | Select | Active, Resolved, Unknown | Y | | sf
+recorded_by | Link | User | Y | | d:__user
+verified_by | Link | HMS Healthcare Practitioner | N
+
+## HMS Appointment | Appointments | HMS-APP-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+branch | Link | HMS Hospital Branch | Y | | sf,f:practitioner.branch
+department | Link | HMS Department | Y | | sf,f:practitioner.department
+practitioner | Link | HMS Healthcare Practitioner | Y | | lv,sf
+appointment_date | Date | | Y | | lv,sf,d:Today
+from_time | Time | | Y | | lv
+to_time | Time | | Y
+appointment_type | Select | New, Follow-up, Walk-in, Emergency | Y
+token_number | Data | | N | | ro,lv
+reason | Small Text | | N
+status | Select | Requested, Confirmed, Checked In, In Consultation, Completed, Cancelled, No Show, Rescheduled | Y | | sf
+cancellation_reason | Small Text | | N
+encounter | Link | HMS Encounter | N | | ro
+duration_minutes | Int | | N
+referral_source | Link | HMS Referral Source | N
+booking_channel | Select | Desk, Phone, Portal, Walk-in, Other | N
+check_in_time | Datetime | | N | | ro
+rescheduled_from | Link | HMS Appointment | N | | ro
+services | Table | HMS Appointment Service | N
+
+## HMS Appointment Service | Appointments | child |
+service_item | Link | HMS Service Item | Y | | lv
+qty | Float | | Y | | lv,d:1
+rate | Currency | | N | | lv
+
+## HMS Doctor Schedule | Appointments | SCHED-.#### | practitioner
+practitioner | Link | HMS Healthcare Practitioner | Y | | lv,sf
+branch | Link | HMS Hospital Branch | Y | | f:practitioner.branch
+department | Link | HMS Department | Y | | f:practitioner.department
+day_of_week | Select | Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday | Y | | lv,sf
+start_time | Time | | Y | | lv
+end_time | Time | | Y | | lv
+slot_duration_minutes | Int | | Y | | d:15
+effective_from | Date | | Y | | d:Today
+effective_to | Date | | N
+is_active | Check | 1 | Y | | sf
+
+## HMS Queue Entry | Appointments | QUEUE-.YYYY.-.##### | token_number
+appointment | Link | HMS Appointment | Y
+patient | Link | HMS Patient | Y
+practitioner | Link | HMS Healthcare Practitioner | Y | | lv,sf
+branch | Link | HMS Hospital Branch | Y | | sf
+queue_date | Date | | Y | | sf,d:Today
+token_number | Data | | Y | | lv
+check_in_time | Datetime | | N
+called_at | Datetime | | N
+status | Select | Waiting, Called, In Consultation, Completed, Skipped, Cancelled | Y | | sf
+
+## HMS Diagnosis | Clinical Masters | DIAG-.#### | diagnosis_name
+diagnosis_name | Data | | Y | | lv
+code_system | Select | ICD-10, SNOMED CT, Local | N | | lv,sf
+code | Data | | N | | lv
+description | Small Text | | N
+is_active | Check | 1 | Y
+
+## HMS Procedure | Clinical Masters | PROC-.#### | procedure_name
+procedure_name | Data | | Y | | lv
+procedure_code | Data | | N | | lv
+service_item | Link | HMS Service Item | N
+description | Small Text | | N
+is_active | Check | 1 | Y
+
+## HMS Encounter | Clinical | HMS-ENC-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+appointment | Link | HMS Appointment | N
+admission | Link | HMS Admission | N
+branch | Link | HMS Hospital Branch | Y | | sf,f:practitioner.branch
+department | Link | HMS Department | Y | | sf,f:practitioner.department
+practitioner | Link | HMS Healthcare Practitioner | Y | | lv,sf
+encounter_type | Select | OPD, Follow-up, Emergency, IPD Round | Y | | lv
+encounter_datetime | Datetime | | Y | | d:now,lv
+chief_complaint | Small Text | | N
+clinical_notes | Text Editor | | N
+assessment | Small Text | | N
+follow_up_date | Date | | N
+status | Select | Draft, In Progress, Pending Review, Signed, Closed | Y | | sf
+signed_by | Link | User | N | | ro
+signed_on | Datetime | | N | | ro
+diagnoses | Table | HMS Encounter Diagnosis | N
+history_of_present_illness | Text Editor | | N
+examination | Text Editor | | N
+advice | Small Text | | N
+procedures | Table | HMS Encounter Procedure | N
+
+## HMS Encounter Diagnosis | Clinical | child |
+diagnosis | Link | HMS Diagnosis | Y | | lv
+is_primary | Check | 0 | N | | lv
+remarks | Small Text | | N | | lv
+
+## HMS Encounter Procedure | Clinical | child |
+procedure | Link | HMS Procedure | Y | | lv
+remarks | Small Text | | N | | lv
+
+## HMS Patient Vital | Clinical | VITAL-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | N
+admission | Link | HMS Admission | N
+measured_at | Datetime | | Y | | d:now,lv
+height_cm | Float | | N | Height (cm)
+weight_kg | Float | | N | Weight (kg)
+bmi | Float | | N | BMI | ro,lv
+temperature | Float | | N | Temperature (°C) | lv
+pulse | Int | | N | Pulse (beats/min) | lv
+respiratory_rate | Int | | N | Respiratory Rate (breaths/min)
+systolic_bp | Int | | N | Systolic BP (mmHg)
+diastolic_bp | Int | | N | Diastolic BP (mmHg)
+spo2 | Float | | N | SpO2 (%)
+pain_score | Int | | N
+recorded_by | Link | User | Y | | d:__user
+
+## HMS Allergy | Clinical | ALLERGY-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+substance | Data | | Y | | lv
+reaction | Small Text | | N
+severity | Select | Mild, Moderate, Severe, Unknown | Y | | lv,sf
+status | Select | Active, Inactive, Resolved | Y | | sf
+recorded_by | Link | User | Y | | d:__user
+verified_by | Link | HMS Healthcare Practitioner | N
+
+## HMS Prescription | Clinical | RX-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | Y
+prescriber | Link | HMS Healthcare Practitioner | Y | | lv,sf
+prescription_date | Date | | Y | | d:Today,lv
+status | Select | Draft, Signed, Partly Dispensed, Dispensed, Cancelled | Y | | sf
+items | Table | HMS Prescription Item | Y
+diagnosis | Link | HMS Diagnosis | N
+
+## HMS Prescription Item | Clinical | child |
+medicine | Link | Item | Y | | lv
+dose | Data | | Y | | lv
+route | Data | | Y | | lv
+frequency | Data | | Y | | lv
+duration_days | Int | | N | | lv
+quantity | Float | | Y | | lv
+instructions | Small Text | | N
+substitution_allowed | Check | 0 | N
+
+## HMS Procedure Record | Clinical | PROCREC-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | N
+admission | Link | HMS Admission | N
+procedure | Link | HMS Procedure | Y | | lv
+performed_by | Link | HMS Healthcare Practitioner | Y | | lv
+performed_on | Datetime | | Y | | d:now
+findings | Small Text | | N
+complications | Small Text | | N
+status | Select | Planned, Performed, Cancelled | Y | | sf
+
+## HMS Clinical Progress Note | Clinical | PROGNOTE-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+admission | Link | HMS Admission | Y | | lv
+practitioner | Link | HMS Healthcare Practitioner | Y | | lv
+note_datetime | Datetime | | Y | | d:now
+progress_note | Text Editor | | Y
+plan | Small Text | | N
+status | Select | Draft, Signed, Amended | Y | | sf
+signed_by | Link | User | N | | ro
+signed_on | Datetime | | N | | ro
+amends | Link | HMS Clinical Progress Note | N
+
+## HMS Ward | IPD Masters | WARD-.#### | ward_name
+ward_name | Data | | Y | | lv
+branch | Link | HMS Hospital Branch | Y | | lv,sf
+ward_type | Select | General, Private, ICU, NICU, Maternity, Other | Y | | lv,sf
+gender_restriction | Select | Any, Male, Female | N
+is_active | Check | 1 | Y
+
+## HMS Room | IPD Masters | ROOM-.#### | room_number
+room_number | Data | | Y | | lv
+ward | Link | HMS Ward | Y | | lv,sf
+room_type | Select | General, Semi Private, Private, ICU, Other | Y | | lv,sf
+tariff_service | Link | HMS Service Item | N
+is_active | Check | 1 | Y
+
+## HMS Bed | IPD Masters | BED-.#### | bed_number
+bed_number | Data | | Y | | lv
+room | Link | HMS Room | Y | | lv,sf
+ward | Link | HMS Ward | Y | | sf,f:room.ward
+status | Select | Available, Occupied, Reserved, Cleaning, Maintenance, Blocked | Y | | sf
+is_active | Check | 1 | Y
+
+## HMS Admission | IPD | HMS-ADM-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+branch | Link | HMS Hospital Branch | Y | | sf,f:admitting_practitioner.branch
+admitting_practitioner | Link | HMS Healthcare Practitioner | Y | | lv
+department | Link | HMS Department | Y | | sf,f:admitting_practitioner.department
+admission_datetime | Datetime | | Y | | d:now,lv
+admission_type | Select | Planned, Emergency, Transfer | Y
+ward | Link | HMS Ward | C | | sf
+room | Link | HMS Room | C
+bed | Link | HMS Bed | C | | lv
+payer_type | Select | Self Pay, Insurance, Corporate | Y
+insurance_provider | Link | HMS Insurance Provider | N
+status | Select | Requested, Admitted, Active, Discharge Initiated, Discharged, Cancelled | Y | | sf
+discharge_datetime | Datetime | | N
+attendant | Data | | N
+provisional_diagnosis | Small Text | | N
+expected_discharge_date | Date | | N
+
+## HMS Bed Transfer | IPD | TRANSFER-.YYYY.-.##### | admission
+admission | Link | HMS Admission | Y | | lv,sf
+from_bed | Link | HMS Bed | Y | | lv,f:admission.bed
+to_bed | Link | HMS Bed | Y | | lv
+transfer_datetime | Datetime | | Y | | d:now
+reason | Small Text | | Y
+requested_by | Link | User | Y | | d:__user
+approved_by | Link | User | N
+
+## HMS Nursing Note | Nursing | NURSE-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf,f:admission.patient
+admission | Link | HMS Admission | Y | | lv
+note_datetime | Datetime | | Y | | d:now,lv
+note_type | Select | Observation, Care, Handover, Incident, Other | Y | | lv,sf
+note | Text Editor | | Y
+created_by | Link | User | Y | | d:__user
+reviewed_by | Link | User | N
+
+## HMS Medication Administration | Nursing | MAR-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf,f:prescription.patient
+admission | Link | HMS Admission | N
+prescription | Link | HMS Prescription | Y | | lv
+prescription_item | Data | | Y
+scheduled_at | Datetime | | Y | | lv
+administered_at | Datetime | | N
+dose_given | Data | | N
+status | Select | Due, Given, Not Given, Held, Refused | Y | | sf
+reason | Small Text | | N
+administered_by | Link | User | N
+
+## HMS Nursing Handover | Nursing | HANDOVER-.YYYY.-.##### | ward
+ward | Link | HMS Ward | Y | | lv,sf
+shift | Select | Morning, Evening, Night | Y | | lv,sf
+handover_datetime | Datetime | | Y | | d:now,lv
+outgoing_nurse | Link | User | Y | | d:__user
+incoming_nurse | Link | User | Y
+patient_summaries | Table | HMS Nursing Handover Item | Y
+pending_tasks | Small Text | | N
+acknowledged_by | Link | User | N | | ro
+acknowledged_on | Datetime | | N | | ro
+status | Select | Draft, Submitted, Acknowledged | Y | | sf
+
+## HMS Nursing Handover Item | Nursing | child |
+patient | Link | HMS Patient | Y | | lv
+admission | Link | HMS Admission | Y | | lv
+summary | Small Text | | Y | | lv
+pending_tasks | Small Text | | N | | lv
+
+## HMS Intake Output Entry | Nursing | IO-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf,f:admission.patient
+admission | Link | HMS Admission | Y
+recorded_at | Datetime | | Y | | d:now,lv
+entry_type | Select | Intake, Output | Y | | lv,sf
+category | Select | Oral, IV Fluid, Urine, Drain, Vomit, Stool, Other | Y | | lv
+volume_ml | Float | | Y | Volume (mL) | lv
+remarks | Small Text | | N
+recorded_by | Link | User | Y | | d:__user
+
+## HMS Discharge Summary | IPD | DISCH-.YYYY.-.##### | patient_name
+admission | Link | HMS Admission | Y | | lv
+patient | Link | HMS Patient | Y | | sf,f:admission.patient
+admission_diagnosis | Small Text | | N | | f:admission.provisional_diagnosis
+final_diagnosis | Small Text | | Y
+treatment_summary | Text Editor | | Y
+discharge_medication | Text Editor | | N
+advice | Text Editor | | N
+follow_up_date | Date | | N
+prepared_by | Link | User | Y | | d:__user
+approved_by | Link | HMS Healthcare Practitioner | Y
+
+## HMS Lab Test | Laboratory Masters | LABTEST-.#### | test_name
+test_name | Data | | Y | | lv
+test_code | Data | | Y | | u,lv
+specimen_type | Select | Blood, Urine, Stool, Swab, Other | Y | | lv,sf
+department | Link | HMS Department | N
+erpnext_item | Link | Item | N | ERPNext Item
+turnaround_hours | Float | | N
+is_active | Check | 1 | Y
+
+## HMS Lab Parameter | Laboratory Masters | LABPARAM-.#### | parameter_name
+parameter_name | Data | | Y | | lv
+parameter_code | Data | | Y | | u,lv
+lab_test | Link | HMS Lab Test | N | | lv,sf
+result_type | Select | Numeric, Text, Option | Y
+unit | Data | | N
+reference_ranges | Table | HMS Lab Reference Range | N
+is_active | Check | 1 | Y
+
+## HMS Lab Reference Range | Laboratory Masters | child |
+sex | Select | Any, Male, Female | Y | | lv
+age_from_years | Float | | N | | lv
+age_to_years | Float | | N | | lv
+low_value | Float | | N | | lv
+high_value | Float | | N | | lv
+critical_low | Float | | N | | lv
+critical_high | Float | | N | | lv
+remarks | Small Text | | N
+
+## HMS Lab Order | Laboratory | LABORD-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | N
+admission | Link | HMS Admission | N
+ordering_practitioner | Link | HMS Healthcare Practitioner | Y | | lv
+order_datetime | Datetime | | Y | | d:now,lv
+priority | Select | Routine, Urgent, STAT | Y | | lv,sf
+tests | Table | HMS Lab Order Item | Y
+status | Select | Ordered, Collection Pending, Collected, Received, Processing, Result Pending, Partly Released, Released, Cancelled | Y | | sf
+
+## HMS Lab Order Item | Laboratory | child |
+lab_test | Link | HMS Lab Test | Y | | lv
+status | Select | Ordered, Collected, Resulted, Released, Cancelled | Y | | lv
+rate | Currency | | N | | lv
+remarks | Small Text | | N | | lv
+
+## HMS Lab Sample | Laboratory | SAMPLE-.YYYY.-.##### | barcode
+barcode | Data | | Y | | u,lv
+lab_order | Link | HMS Lab Order | Y | | lv
+patient | Link | HMS Patient | Y | | sf,f:lab_order.patient
+specimen_type | Data | | Y | | lv
+collected_by | Link | User | N
+collected_at | Datetime | | N
+received_at | Datetime | | N
+status | Select | Pending Collection, Collected, Received, Rejected, Recollect Required | Y | | sf
+rejection_reason | Small Text | | N
+
+## HMS Lab Result | Laboratory | LABRES-.YYYY.-.##### | patient_name
+lab_order | Link | HMS Lab Order | Y | | lv
+lab_order_item | Data | | Y
+patient | Link | HMS Patient | Y | | sf,f:lab_order.patient
+result_datetime | Datetime | | Y | | d:now,lv
+result_values | Table | HMS Lab Result Parameter | Y
+entered_by | Link | User | Y | | d:__user
+verified_by | Link | User | N | | ro
+verified_at | Datetime | | N | | ro
+status | Select | Draft, Entered, Verified, Released, Amended | Y | | sf
+report_file | Attach | | N
+
+## HMS Lab Result Parameter | Laboratory | child |
+parameter_name | Data | | Y | | lv
+result_value | Data | | Y | | lv
+unit | Data | | N | | lv
+reference_range | Data | | N | | lv
+abnormal_flag | Check | 0 | N | | lv
+is_critical | Check | 0 | N | | lv
+
+## HMS Radiology Order | Radiology | RAD-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | N
+admission | Link | HMS Admission | N
+procedure | Link | HMS Service Item | Y | | lv
+modality | Select | X-Ray, CT, MRI, Ultrasound, Mammography, Other | Y | | lv,sf
+clinical_indication | Small Text | | Y
+scheduled_at | Datetime | | N | | lv
+status | Select | Ordered, Scheduled, Performed, Report Pending, Verified, Released, Cancelled | Y | | sf
+
+## HMS Radiology Report | Radiology | RADREP-.YYYY.-.##### | radiology_order
+radiology_order | Link | HMS Radiology Order | Y | | lv
+findings | Text Editor | | Y
+impression | Text Editor | | Y
+reported_by | Link | HMS Healthcare Practitioner | Y | | lv
+verified_at | Datetime | | N | | ro
+status | Select | Draft, Verified, Released, Amended | Y | | sf
+report_attachment | Attach | | N
+
+## HMS Operation Theatre | OT Masters | OT-.#### | ot_name
+ot_name | Data | | Y | OT Name | lv
+branch | Link | HMS Hospital Branch | Y | | lv,sf
+location | Data | | N
+is_active | Check | 1 | Y
+
+## HMS OT Booking | Operation Theatre | OTBOOK-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+admission | Link | HMS Admission | N
+ot | Link | HMS Operation Theatre | Y | OT | lv,sf
+procedure | Link | HMS Service Item | Y
+surgeon | Link | HMS Healthcare Practitioner | Y | | lv
+anaesthetist | Link | HMS Healthcare Practitioner | N
+planned_start | Datetime | | Y | | lv
+planned_end | Datetime | | Y
+status | Select | Requested, Approved, Pre-op Ready, In Progress, Completed, Cancelled | Y | | sf
+preop_checklist | Table | HMS OT Checklist Item | N | Pre-op Checklist
+
+## HMS OT Checklist Item | Operation Theatre | child |
+checklist_item | Data | | Y | | lv
+completed | Check | 0 | N | | lv
+verified_by | Link | User | N | | lv
+
+## HMS Surgery Record | Operation Theatre | SURG-.YYYY.-.##### | patient_name
+ot_booking | Link | HMS OT Booking | Y | OT Booking | lv
+patient | Link | HMS Patient | Y | | sf,f:ot_booking.patient
+admission | Link | HMS Admission | N | | f:ot_booking.admission
+procedure | Link | HMS Service Item | Y | | f:ot_booking.procedure
+actual_start | Datetime | | Y | | lv
+actual_end | Datetime | | N
+anaesthesia_type | Select | General, Spinal, Epidural, Regional, Local, Sedation, None, Other | Y
+team | Table | HMS Surgery Team | Y
+findings | Text Editor | | N
+procedure_notes | Text Editor | | Y
+implants_consumables | Small Text | | N
+counts_verified | Check | 0 | N
+complications | Small Text | | N
+post_op_instructions | Small Text | | N | Post-op Instructions
+status | Select | Draft, Signed, Amended | Y | | sf
+signed_by | Link | User | N | | ro
+signed_on | Datetime | | N | | ro
+
+## HMS Surgery Team | Operation Theatre | child |
+practitioner | Link | HMS Healthcare Practitioner | N | | lv
+employee | Link | Employee | N | | lv
+role | Select | Surgeon, Assistant Surgeon, Anaesthetist, Scrub Nurse, Circulating Nurse, Technician, Other | Y | | lv
+
+## HMS Pharmacy Dispense | Pharmacy | DISP-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf,f:prescription.patient
+prescription | Link | HMS Prescription | Y | | lv
+encounter | Link | HMS Encounter | N | | f:prescription.encounter
+warehouse | Link | Warehouse | Y | | lv
+sales_invoice | Link | Sales Invoice | N | | ro
+items | Table | HMS Pharmacy Dispense Item | Y
+status | Select | Draft, Dispensed, Partly Dispensed, Cancelled | Y | | sf
+dispensed_by | Link | User | Y | | d:__user
+
+## HMS Pharmacy Dispense Item | Pharmacy | child |
+item_code | Link | Item | Y | | lv
+batch_no | Link | Batch | C | | lv
+qty | Float | | Y | | lv
+rate | Currency | | Y | | lv
+amount | Currency | | Y | | lv,ro
+
+## HMS Hospital Charge | Billing | CHG-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | N
+admission | Link | HMS Admission | N
+service_item | Link | HMS Service Item | Y | | lv
+erpnext_item | Link | Item | Y | ERPNext Item | f:service_item.erpnext_item
+qty | Float | | Y | Quantity | d:1
+rate | Currency | | Y
+amount | Currency | | Y | | ro,lv
+cost_center | Link | Cost Center | N
+sales_invoice | Link | Sales Invoice | N | | ro
+status | Select | Pending, Invoiced, Cancelled | Y | | sf
+
+## HMS Billing Estimate | Billing | ESTIMATE-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+encounter | Link | HMS Encounter | N
+admission | Link | HMS Admission | N
+estimate_date | Date | | Y | | d:Today,lv
+payer_type | Select | Self Pay, Insurance, Corporate | Y
+insurance_provider | Link | HMS Insurance Provider | N
+tariff_schedule | Link | HMS Tariff Schedule | N
+items | Table | HMS Billing Estimate Item | Y
+total_amount | Currency | | N | | ro,lv
+valid_till | Date | | N
+status | Select | Draft, Issued, Accepted, Expired, Cancelled | Y | | sf
+
+## HMS Billing Estimate Item | Billing | child |
+service_item | Link | HMS Service Item | Y | | lv
+qty | Float | | Y | | lv,d:1
+rate | Currency | | Y | | lv
+amount | Currency | | Y | | lv,ro
+
+## HMS Insurance Provider | Insurance | INS-.#### | provider_name
+provider_name | Data | | Y | | lv
+provider_code | Data | | N | | u,lv
+contact_email | Data | Email | N
+contact_phone | Data | Phone | N
+is_active | Check | 1 | Y
+provider_type | Select | Insurer, Corporate | Y | | lv,sf
+
+## HMS TPA | Insurance | TPA-.#### | tpa_name
+tpa_name | Data | | Y | TPA Name | lv
+tpa_code | Data | | N | TPA Code | u,lv
+contact_email | Data | Email | N
+contact_phone | Data | Phone | N
+is_active | Check | 1 | Y
+
+## HMS Pre Authorization | Insurance | PREAUTH-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf,f:admission.patient
+admission | Link | HMS Admission | Y
+insurance_provider | Link | HMS Insurance Provider | Y | | lv,sf,f:admission.insurance_provider
+policy_number | Data | | Y
+requested_amount | Currency | | Y | | lv
+approved_amount | Currency | | N | | lv
+authorization_number | Data | | N
+status | Select | Draft, Submitted, Query, Approved, Partly Approved, Rejected | Y | | sf
+documents | Table | HMS Insurance Document | N
+
+## HMS Insurance Document | Insurance | child |
+document_type | Data | | Y | | lv
+attachment | Attach | | Y | | lv
+remarks | Small Text | | N | | lv
+
+## HMS Insurance Claim | Insurance | CLAIM-.YYYY.-.##### | patient_name
+patient | Link | HMS Patient | Y | | sf
+admission | Link | HMS Admission | N
+sales_invoice | Link | Sales Invoice | Y
+insurance_provider | Link | HMS Insurance Provider | Y | | lv,sf
+claim_number | Data | | N
+claim_amount | Currency | | Y | | lv
+settled_amount | Currency | | N | | lv
+submitted_on | Date | | N
+status | Select | Draft, Submitted, Query, Approved, Partly Approved, Rejected, Settled, Closed | Y | | sf
+
+## HMS Donor | Blood Bank | DONOR-.#### | donor_name
+donor_name | Data | | Y | | lv
+date_of_birth | Date | | Y
+sex | Select | Male, Female, Other | Y
+blood_group | Select | A+, A-, B+, B-, AB+, AB-, O+, O- | Y | | lv,sf
+mobile | Data | Phone | Y
+last_donation_date | Date | | N | | lv
+eligibility_status | Select | Eligible, Deferred, Permanently Deferred | Y | | sf
+deferral_reason | Small Text | | N
+consent_obtained | Check | 0 | Y
+is_active | Check | 1 | Y
+
+## HMS Blood Unit | Blood Bank | BLOOD-.YYYY.-.##### | blood_group
+donor_reference | Link | HMS Donor | N
+blood_group | Select | A+, A-, B+, B-, AB+, AB-, O+, O- | Y | | lv,sf
+component | Select | Whole Blood, PRBC, Platelets, Plasma, Cryoprecipitate | Y | | lv,sf
+collection_date | Date | | Y | | d:Today
+expiry_date | Date | | Y | | lv
+storage_location | Data | | Y
+screening_status | Select | Pending, Passed, Failed | Y | | sf
+status | Select | Quarantined, Available, Reserved, Issued, Expired, Discarded | Y | | sf
+
+## HMS Blood Issue | Blood Bank | BLISSUE-.YYYY.-.##### | patient_name
+blood_unit | Link | HMS Blood Unit | Y | | lv
+patient | Link | HMS Patient | Y | | sf
+admission | Link | HMS Admission | N
+requested_by | Link | HMS Healthcare Practitioner | Y
+crossmatch_result | Select | Pending, Compatible, Incompatible | Y | | lv
+issued_by | Link | User | Y | | d:__user
+issued_on | Datetime | | Y | | d:now
+status | Select | Requested, Issued, Transfused, Returned, Cancelled | Y | | sf
+remarks | Small Text | | N
+
+## HMS Transfusion Reaction | Blood Bank | TRANSRX-.YYYY.-.##### | patient_name
+blood_issue | Link | HMS Blood Issue | Y | | lv
+patient | Link | HMS Patient | Y | | sf,f:blood_issue.patient
+reaction_datetime | Datetime | | Y | | d:now
+reaction_type | Select | Febrile, Allergic, Hemolytic, Other | Y | | lv
+severity | Select | Mild, Moderate, Severe | Y | | lv,sf
+description | Small Text | | Y
+action_taken | Small Text | | Y
+reported_by | Link | User | Y | | d:__user
+reviewed_by | Link | HMS Healthcare Practitioner | N
+
+## HMS Ambulance | Ambulance | AMB-.#### | vehicle_number
+vehicle_number | Data | | Y | | u,lv
+vehicle_type | Select | Basic, Advanced, Other | Y | | lv
+branch | Link | HMS Hospital Branch | Y | | sf
+driver_employee | Link | Employee | N
+status | Select | Available, Dispatched, Maintenance, Inactive | Y | | sf
+
+## HMS Ambulance Booking | Ambulance | AMBBOOK-.YYYY.-.##### | caller_name
+patient | Link | HMS Patient | N
+caller_name | Data | | Y | | lv
+caller_phone | Data | Phone | Y | | lv
+pickup_location | Small Text | | Y
+destination | Small Text | | Y
+booking_datetime | Datetime | | Y | | d:now
+priority | Select | Routine, Emergency | Y | | lv,sf
+ambulance | Link | HMS Ambulance | N
+estimated_charge | Currency | | N
+status | Select | Requested, Assigned, Completed, Cancelled | Y | | sf
+
+## HMS Ambulance Trip | Ambulance | AMBTRIP-.YYYY.-.##### | ambulance
+ambulance | Link | HMS Ambulance | Y | | lv,sf,f:booking.ambulance
+patient | Link | HMS Patient | N | | f:booking.patient
+pickup_location | Small Text | | Y | | f:booking.pickup_location
+destination | Small Text | | Y | | f:booking.destination
+dispatch_time | Datetime | | Y | | d:now,lv
+return_time | Datetime | | N
+driver | Link | Employee | Y | | f:ambulance.driver_employee
+status | Select | Requested, Dispatched, On Scene, Completed, Cancelled | Y | | sf
+booking | Link | HMS Ambulance Booking | N
+odometer_start | Float | | N
+odometer_end | Float | | N
+charge_amount | Currency | | N
+handover_notes | Small Text | | N
+
+## HMS Duty Roster | Staff and HRMS | ROSTER-.YYYY.-.##### | employee
+branch | Link | HMS Hospital Branch | Y | | sf
+department | Link | HMS Department | Y | | sf
+employee | Link | Employee | Y | | lv
+shift_type | Link | Shift Type | Y | | lv
+duty_date | Date | | Y | | lv,sf
+role_on_duty | Data | | N
+status | Select | Planned, Confirmed, Completed, Cancelled | Y | | sf
+approved_by | Link | User | N
+
+## HMS Equipment Service Log | Equipment | EQSVC-.YYYY.-.##### | asset
+asset | Link | Asset | Y | | lv,sf
+service_type | Select | Preventive Maintenance, Calibration, Breakdown, Inspection, Other | Y | | lv,sf
+service_date | Date | | Y | | d:Today,lv
+next_due_date | Date | | N | | lv
+performed_by | Data | | Y
+downtime_hours | Float | | N
+cost | Currency | | N
+findings | Small Text | | N
+status | Select | Planned, Completed, Overdue | Y | | sf

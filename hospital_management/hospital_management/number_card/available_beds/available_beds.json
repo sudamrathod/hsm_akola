@@ -1,0 +1,21 @@
+{
+ "creation": "2026-11-21 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "modified": "2026-11-21 15:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Available Beds",
+ "owner": "Administrator",
+ "label": "Available Beds",
+ "document_type": "HMS Bed",
+ "function": "Count",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Hospital Management",
+ "type": "Document Type",
+ "filters_json": "[[\"HMS Bed\", \"status\", \"=\", \"Available\"], [\"HMS Bed\", \"is_active\", \"=\", 1]]",
+ "dynamic_filters_json": "[]",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily"
+}

@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-11-21 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "default_hospital",
+  "default_branch",
+  "appointment_slot_minutes",
+  "default_currency",
+  "column_break_main",
+  "enable_patient_portal",
+  "enable_sms",
+  "enable_whatsapp",
+  "patient_naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "default_hospital",
+   "fieldtype": "Link",
+   "label": "Default Hospital",
+   "options": "HMS Hospital",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_branch",
+   "fieldtype": "Link",
+   "label": "Default Branch",
+   "options": "HMS Hospital Branch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "appointment_slot_minutes",
+   "fieldtype": "Int",
+   "label": "Appointment Slot Minutes",
+   "reqd": 1,
+   "default": "15"
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency",
+   "reqd": 1,
+   "default": "INR"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_patient_portal",
+   "fieldtype": "Check",
+   "label": "Enable Patient Portal",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_sms",
+   "fieldtype": "Check",
+   "label": "Enable SMS",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_whatsapp",
+   "fieldtype": "Check",
+   "label": "Enable WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "patient_naming_series",
+   "fieldtype": "Select",
+   "label": "Default Patient Naming Series",
+   "options": "PAT-.YYYY.-.#####",
+   "default": "PAT-.YYYY.-.#####",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HMS Setup",
+ "name": "HMS Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HMS Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Hospital Manager",
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

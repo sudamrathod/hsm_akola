@@ -1,0 +1,21 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ docname }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/assets/hospital_management/css/portal.css">
+<div class="hp-body" style="padding:20px 16px 40px">
+	<div class="pp-print-bar">
+		<a class="hp-btn hp-btn-light hp-btn-sm" href="/patient-portal">← Back to portal</a>
+		{% if document_html %}<div class="pp-actions">
+			<button class="hp-btn hp-btn-light hp-btn-sm" onclick="document.getElementById('pp-doc').contentWindow.print()">Print</button>
+			<a class="hp-btn hp-btn-primary hp-btn-sm" href="/api/method/hospital_management.portal.download_pdf?doctype={{ doctype|urlencode }}&name={{ docname|urlencode }}">Download PDF</a>
+		</div>{% endif %}
+	</div>
+	<div class="pp-print-doc">
+		{% if document_html %}<iframe id="pp-doc" title="{{ docname }}" sandbox="allow-same-origin allow-modals" srcdoc="{{ document_html|e }}"
+			style="width:100%;min-height:80vh;border:0" onload="this.style.height=(this.contentDocument.body.scrollHeight+40)+'px'"></iframe>{% else %}
+		<div class="pp-empty"><div>🔒</div>This document is not available.</div>{% endif %}
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,257 @@
+{% extends "templates/base.html" %}
+{% block title %}My Health{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/assets/hospital_management/css/portal.css">
+<div class="hp-body">
+	<header class="pp-top"><div class="pp-top-in">
+		<div class="pp-brand"><img src="/assets/hospital_management/images/hms-logo.svg" alt="">
+			<div><span id="pp-hospital">Patient Portal</span><small id="pp-branch"></small></div></div>
+		<div class="pp-user"><span class="pp-avatar" id="pp-initials">{{ (user_name or "?")[:1] }}</span>
+			<span class="hidden-xs">{{ user_name }}</span>
+			<button class="hp-btn hp-btn-light hp-btn-sm" id="pp-logout">Sign out</button></div>
+	</div></header>
+
+	<main class="pp-main">
+		{% if not portal_enabled %}
+		<div class="pp-card pp-empty"><div>🔒</div>The patient portal is currently disabled. Please contact the hospital.</div>
+		{% elif staff %}
+		<div class="pp-card pp-empty"><div>🩺</div>You are signed in as hospital staff.<br><br><a class="hp-btn hp-btn-primary" href="/desk/hms-dashboard">Open Hospital Dashboard</a></div>
+		{% elif not patient %}
+		<div class="pp-card pp-empty"><div>🪪</div>No patient record is linked to your account yet.<br>Please contact the hospital reception to link your UHID.</div>
+		{% else %}
+		<section class="pp-hero" id="pp-hero"><div class="pp-hero-avatar">…</div><div><h1>Loading…</h1></div></section>
+		<nav class="pp-tabs" id="pp-tabs"></nav>
+		<section id="pp-view"></section>
+		{% endif %}
+	</main>
+	<div id="pp-modal-root"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(() => {
+	const API = "hospital_management.portal.";
+	const $ = (s, r = document) => r.querySelector(s);
+	const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+	const money = (v, c) => new Intl.NumberFormat("en-IN", { style: "currency", currency: c || "INR", maximumFractionDigits: 2 }).format(v || 0);
+	const d = (s) => (s ? new Date(s + (String(s).length === 10 ? "T00:00:00" : "")) : null);
+	const fmtDate = (s) => (s ? d(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+	const fmtTime = (t) => (t ? new Date("1970-01-01T" + String(t).padStart(8, "0")).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : "");
+	const COLORS = { Requested: "orange", Confirmed: "blue", "Checked In": "blue", "In Consultation": "blue", Completed: "green",
+		Cancelled: "red", "No Show": "red", Rescheduled: "orange", Signed: "blue", Dispensed: "green", "Partly Dispensed": "orange",
+		Released: "green", Amended: "orange", Paid: "green", Unpaid: "orange", Overdue: "red", "Partly Paid": "orange", Granted: "green", Withdrawn: "red" };
+	const pill = (s) => `<span class="pp-pill ${COLORS[s] || ""}">${esc(s)}</span>`;
+
+	async function call(method, args, post) {
+		const opts = { headers: { Accept: "application/json", "X-Frappe-CSRF-Token": frappe.csrf_token || "" } };
+		let url = `/api/method/${method.includes(".") ? method : API + method}`;
+		if (post) { opts.method = "POST"; opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(args || {}); }
+		else if (args) url += "?" + new URLSearchParams(args);
+		const res = await fetch(url, opts);
+		const json = await res.json().catch(() => ({}));
+		if (!res.ok) {
+			let text = json.message || json.exc_type || "Something went wrong";
+			try { if (json._server_messages) text = JSON.parse(json._server_messages).map((m) => JSON.parse(m).message).join("\n"); } catch (e) {}
+			throw new Error(String(text).replace(/<[^>]+>/g, ""));
+		}
+		return json.message;
+	}
+	function toast(text, ok = true) {
+		const t = document.createElement("div");
+		t.className = `hp-alert ${ok ? "hp-alert-ok" : "hp-alert-error"}`;
+		t.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:99;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.15)";
+		t.textContent = text;
+		document.body.appendChild(t);
+		setTimeout(() => t.remove(), 4200);
+	}
+
+	$("#pp-logout").addEventListener("click", async () => {
+		await fetch("/api/method/logout", { method: "POST", headers: { Accept: "application/json", "X-Frappe-CSRF-Token": frappe.csrf_token || "" } });
+		location.href = "/hospital-login";
+	});
+	if (!$("#pp-view")) return;
+
+	let data, tab = location.hash.slice(1) || "overview";
+	const doc = (dt, name) => `/patient-portal/print?doctype=${encodeURIComponent(dt)}&name=${encodeURIComponent(name)}`;
+	const pdf = (dt, name) => `/api/method/hospital_management.portal.download_pdf?doctype=${encodeURIComponent(dt)}&name=${encodeURIComponent(name)}`;
+	const docBtns = (dt, name) => `<a class="hp-btn hp-btn-light hp-btn-sm" href="${doc(dt, name)}">View</a><a class="hp-btn hp-btn-light hp-btn-sm" href="${pdf(dt, name)}">PDF</a>`;
+	const empty = (icon, text) => `<div class="pp-empty"><div>${icon}</div>${text}</div>`;
+	const dateBox = (s) => s ? `<div class="pp-date"><small>${d(s).toLocaleDateString("en-IN", { month: "short" })}</small><b>${d(s).getDate()}</b></div>` : "";
+
+	async function load() {
+		data = await call("get_portal_data");
+		const p = data.patient;
+		$("#pp-hospital").textContent = data.hospital.name || "Patient Portal";
+		$("#pp-branch").textContent = data.hospital.branch || "";
+		const initials = p.patient_name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+		$("#pp-initials").textContent = initials;
+		$("#pp-hero").innerHTML = `
+			<div class="pp-hero-avatar">${esc(initials)}</div>
+			<div><h1>Hello, ${esc(p.patient_name.split(" ")[0])}</h1>
+				<div class="pp-chips"><span class="pp-chip">UHID ${esc(p.name)}</span>
+				${data.age != null ? `<span class="pp-chip">${data.age} yrs</span>` : ""}<span class="pp-chip">${esc(p.sex)}</span>
+				${p.blood_group ? `<span class="pp-chip">🩸 ${esc(p.blood_group)}</span>` : ""}</div></div>
+			<button class="hp-btn" id="pp-book">＋ Book appointment</button>`;
+		$("#pp-book").onclick = openBooking;
+		render();
+	}
+
+	function render() {
+		const upcoming = data.appointments.filter((a) => a.upcoming);
+		const outstanding = data.invoices.reduce((s, i) => s + (i.outstanding_amount || 0), 0);
+		const reports = data.lab_results.length + data.radiology.length + data.discharges.length;
+		const tabs = [["overview", "Overview"], ["appointments", "Appointments", data.appointments.length], ["reports", "Reports", reports],
+			["prescriptions", "Prescriptions", data.prescriptions.length], ["bills", "Bills", data.invoices.length], ["profile", "Profile"]];
+		$("#pp-tabs").innerHTML = tabs.map(([k, l, n]) => `<button data-tab="${k}" class="${k === tab ? "active" : ""}">${l}${n ? `<span>${n}</span>` : ""}</button>`).join("");
+		$("#pp-tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { tab = b.dataset.tab; location.hash = tab; render(); }));
+		const v = $("#pp-view");
+
+		const apptRow = (a) => `<div class="pp-item">${dateBox(a.appointment_date)}
+			<div class="pp-item-main"><b>${esc(a.doctor)}</b><small>${esc(a.dept || "")} · ${fmtTime(a.from_time)}${a.token_number ? " · Token " + esc(a.token_number) : ""}</small></div>
+			<div class="pp-actions">${pill(a.status)}
+				${["Requested", "Confirmed"].includes(a.status) ? `<button class="hp-btn hp-btn-danger hp-btn-sm" data-cancel="${esc(a.name)}">Cancel</button>` : ""}
+				${a.status !== "Cancelled" ? `<a class="hp-btn hp-btn-light hp-btn-sm" href="${doc("HMS Appointment", a.name)}">Slip</a>` : ""}</div></div>`;
+		const labRow = (r) => `<div class="pp-item">${dateBox(String(r.result_datetime).slice(0, 10))}
+			<div class="pp-item-main"><b>${esc(r.test)}</b><small>${r.abnormal ? `<span style="color:#b91c1c;font-weight:700">${r.abnormal} value(s) outside range</span>` : "All values within range"}</small></div>
+			<div class="pp-actions">${pill(r.status)}${docBtns("HMS Lab Result", r.name)}</div></div>`;
+		const rxRow = (r) => `<div class="pp-item">${dateBox(r.prescription_date)}
+			<div class="pp-item-main"><b>${esc(r.doctor)}</b><ul class="pp-meds">${r.medicines.map((i) => `<li>${esc(i.medicine_name)} · ${esc(i.dose)} · ${esc(i.frequency)}${i.duration_days ? " · " + i.duration_days + "d" : ""}</li>`).join("")}</ul></div>
+			<div class="pp-actions">${pill(r.status)}${docBtns("HMS Prescription", r.name)}</div></div>`;
+
+		if (tab === "overview") {
+			const next = upcoming.slice().sort((a, b) => (a.appointment_date + a.from_time).localeCompare(b.appointment_date + b.from_time))[0];
+			v.innerHTML = `
+				<div class="pp-stats">
+					<div class="pp-stat" data-go="appointments"><i class="pp-i1">📅</i><div><b>${upcoming.length}</b><small>Upcoming visits</small></div></div>
+					<div class="pp-stat" data-go="reports"><i class="pp-i2">🧪</i><div><b>${reports}</b><small>Reports available</small></div></div>
+					<div class="pp-stat" data-go="prescriptions"><i class="pp-i3">💊</i><div><b>${data.prescriptions.length}</b><small>Prescriptions</small></div></div>
+					<div class="pp-stat" data-go="bills"><i class="pp-i4">🧾</i><div><b>${money(outstanding)}</b><small>Amount due</small></div></div>
+				</div>
+				<div class="pp-grid">
+					<div class="pp-card"><h3>Next appointment</h3>${next ? apptRow(next) : empty("🗓️", `No upcoming appointments.<br><br><button class="hp-btn hp-btn-primary hp-btn-sm" data-book>Book now</button>`)}</div>
+					<div class="pp-card"><h3>Latest report</h3>${data.lab_results[0] ? labRow(data.lab_results[0]) : empty("🧪", "Your released lab reports will appear here.")}</div>
+					<div class="pp-card"><h3>Latest prescription</h3>${data.prescriptions[0] ? rxRow(data.prescriptions[0]) : empty("💊", "No prescriptions yet.")}</div>
+					<div class="pp-card"><h3>Your hospital</h3><div class="pp-item"><div class="pp-item-main"><b>${esc(data.hospital.name)}</b>
+						<small>${esc(data.hospital.branch || "")}${data.hospital.phone ? " · ☎ " + esc(data.hospital.phone) : ""}</small></div>
+						<a class="hp-btn hp-btn-light hp-btn-sm" href="${doc("HMS Patient", data.patient.name)}">ID card</a></div></div>
+				</div>`;
+		} else if (tab === "appointments") {
+			v.innerHTML = `<div class="pp-card"><h3>Appointments <button class="hp-btn hp-btn-primary hp-btn-sm" data-book>＋ Book</button></h3>
+				${data.appointments.length ? data.appointments.map(apptRow).join("") : empty("🗓️", "No appointments yet.")}</div>`;
+		} else if (tab === "reports") {
+			v.innerHTML = `<div class="pp-grid">
+				<div class="pp-card"><h3>Lab reports</h3>${data.lab_results.length ? data.lab_results.map(labRow).join("") : empty("🧪", "No released lab reports.")}</div>
+				<div class="pp-card"><h3>Radiology</h3>${data.radiology.length ? data.radiology.map((r) => `<div class="pp-item"><div class="pp-item-main"><b>${esc(r.radiology_order)}</b>
+					<small>${esc(String(r.impression || "").replace(/<[^>]+>/g, " ").slice(0, 140))}</small></div></div>`).join("") : empty("🩻", "No released imaging reports.")}
+					<h3 style="margin-top:18px">Discharge summaries</h3>${data.discharges.length ? data.discharges.map((s) => `<div class="pp-item">${dateBox(String(s.creation).slice(0, 10))}
+					<div class="pp-item-main"><b>${esc(s.final_diagnosis)}</b><small>${s.follow_up_date ? "Follow-up " + fmtDate(s.follow_up_date) : esc(s.admission)}</small></div>
+					<div class="pp-actions">${docBtns("HMS Discharge Summary", s.name)}</div></div>`).join("") : empty("🏥", "No discharge summaries.")}</div></div>`;
+		} else if (tab === "prescriptions") {
+			v.innerHTML = `<div class="pp-card"><h3>Prescriptions</h3>${data.prescriptions.length ? data.prescriptions.map(rxRow).join("") : empty("💊", "No prescriptions yet.")}</div>`;
+		} else if (tab === "bills") {
+			v.innerHTML = `<div class="pp-card"><h3>Bills & receipts <span class="pp-pill ${outstanding ? "orange" : "green"}">Due ${money(outstanding)}</span></h3>
+				${data.invoices.length ? `<table class="pp-table"><tr><th>Invoice</th><th>Date</th><th>Total</th><th>Due</th><th>Status</th><th></th></tr>
+				${data.invoices.map((i) => `<tr><td><b>${esc(i.name)}</b></td><td>${fmtDate(i.posting_date)}</td><td>${money(i.grand_total, i.currency)}</td>
+					<td>${money(i.outstanding_amount, i.currency)}</td><td>${pill(i.status)}</td><td><div class="pp-actions">${docBtns("Sales Invoice", i.name)}</div></td></tr>`).join("")}</table>`
+				: empty("🧾", "No bills yet.")}</div>`;
+		} else if (tab === "profile") {
+			const p = data.patient;
+			const f = (k, label, type = "text") => `<div class="hp-field"><label>${label}</label><input class="hp-input" name="${k}" type="${type}" value="${esc(p[k] || "")}"></div>`;
+			const latest = {};
+			data.consents.forEach((c) => { if (!latest[c.consent_purpose]) latest[c.consent_purpose] = c.consent_status; });
+			v.innerHTML = `<div class="pp-grid">
+				<form class="pp-card" id="pp-profile"><h3>My details</h3>
+					<div class="hp-row"><div class="hp-field"><label>Name</label><input class="hp-input" value="${esc(p.patient_name)}" disabled></div>
+					<div class="hp-field"><label>Mobile</label><input class="hp-input" value="${esc(p.mobile)}" disabled></div></div>
+					<div class="hp-row">${f("alternate_mobile", "Alternate mobile", "tel")}${f("preferred_language", "Preferred language")}</div>
+					${f("address", "Address")}
+					<div class="hp-row">${f("city", "City")}${f("state", "State")}</div>${f("pincode", "Pincode")}
+					<div class="hp-row">${f("emergency_contact_name", "Emergency contact")}${f("emergency_contact_number", "Emergency phone", "tel")}</div>
+					<small style="color:var(--hp-muted)">To change name, mobile or date of birth please contact reception.</small><br><br>
+					<button class="hp-btn hp-btn-primary" type="submit">Save changes</button></form>
+				<div class="pp-card"><h3>Consents</h3>${data.consent_purposes.map((c) => `<div class="pp-item"><div class="pp-item-main"><b>${esc(c)}</b>
+					<small>${latest[c] ? "Current: " + esc(latest[c]) : "Not given yet"}</small></div><div class="pp-actions">
+					${latest[c] === "Granted" ? `<button class="hp-btn hp-btn-danger hp-btn-sm" data-consent="${esc(c)}" data-grant="0">Withdraw</button>`
+						: `<button class="hp-btn hp-btn-light hp-btn-sm" data-consent="${esc(c)}" data-grant="1">Give consent</button>`}</div></div>`).join("")}
+					<small style="color:var(--hp-muted)">Every change is recorded with date and time.</small></div></div>`;
+			$("#pp-profile").onsubmit = async (e) => {
+				e.preventDefault();
+				try { await call("update_profile", Object.fromEntries(new FormData(e.target).entries()), true); toast("Profile updated"); load(); }
+				catch (err) { toast(err.message, false); }
+			};
+		}
+		v.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { tab = b.dataset.go; location.hash = tab; render(); }));
+		v.querySelectorAll("[data-book]").forEach((b) => (b.onclick = openBooking));
+		v.querySelectorAll("[data-cancel]").forEach((b) => (b.onclick = async () => {
+			const reason = prompt("Reason for cancelling?");
+			if (reason === null) return;
+			try { await call("cancel_appointment", { appointment: b.dataset.cancel, reason }, true); toast("Appointment cancelled"); load(); }
+			catch (err) { toast(err.message, false); }
+		}));
+		v.querySelectorAll("[data-consent]").forEach((b) => (b.onclick = async () => {
+			try { await call("set_consent", { purpose: b.dataset.consent, granted: +b.dataset.grant }, true); toast("Consent recorded"); load(); }
+			catch (err) { toast(err.message, false); }
+		}));
+	}
+
+	async function openBooking() {
+		const opts = await call("booking_options");
+		const state = { step: 1, doctor: null, date: new Date().toISOString().slice(0, 10), time: null, dept: "" };
+		const root = $("#pp-modal-root");
+		const close = () => (root.innerHTML = "");
+		const slots = [];
+		for (let h = 9; h < 18; h++) for (const m of [0, 30]) slots.push(`${String(h).padStart(2, "0")}:${m ? "30" : "00"}`);
+		const draw = () => {
+			const docs = opts.doctors.filter((x) => !state.dept || x.department === state.dept);
+			const doctor = opts.doctors.find((x) => x.name === state.doctor);
+			let body = "";
+			if (state.step === 1) {
+				body = `<div class="hp-field"><label>Department</label><select class="hp-input" id="bk-dept"><option value="">All departments</option>
+					${opts.departments.map((x) => `<option value="${esc(x.name)}" ${x.name === state.dept ? "selected" : ""}>${esc(x.department_name)}</option>`).join("")}</select></div>
+					<div class="pp-docs">${docs.length ? docs.map((x) => `<div class="pp-doc ${x.name === state.doctor ? "sel" : ""}" data-doc="${esc(x.name)}">
+						<span class="pp-avatar">${esc(x.practitioner_name.replace(/^Dr\.?\s*/i, "")[0] || "D")}</span>
+						<div><b>${esc(x.practitioner_name)}</b><small>${esc(x.specialty_name)}${x.consultation_fee ? " · " + money(x.consultation_fee) : ""}</small></div></div>`).join("")
+						: `<div class="pp-empty" style="grid-column:1/-1"><div>👩‍⚕️</div>No doctors are available for online booking yet.</div>`}</div>`;
+			} else if (state.step === 2) {
+				body = `<div class="hp-field"><label>Date</label><input class="hp-input" type="date" id="bk-date" min="${new Date().toISOString().slice(0, 10)}" value="${state.date}"></div>
+					<label style="font-size:12.5px;font-weight:700">Preferred time</label>
+					<div class="pp-slots">${slots.map((s) => `<button type="button" class="${s === state.time ? "sel" : ""}" data-slot="${s}">${fmtTime(s + ":00")}</button>`).join("")}</div>`;
+			} else {
+				body = `<div class="pp-card" style="box-shadow:none"><div class="pp-item"><div class="pp-date"><small>${d(state.date).toLocaleDateString("en-IN", { month: "short" })}</small><b>${d(state.date).getDate()}</b></div>
+					<div class="pp-item-main"><b>${esc(doctor.practitioner_name)}</b><small>${fmtTime(state.time + ":00")} · ${esc(doctor.specialty_name)}</small></div></div></div>
+					<div class="hp-field" style="margin-top:12px"><label>Reason for visit (optional)</label><textarea class="hp-input" id="bk-reason" rows="3" maxlength="500"></textarea></div>
+					<small style="color:var(--hp-muted)">The hospital will confirm your request. You can see the status under Appointments.</small>`;
+			}
+			root.innerHTML = `<div class="pp-modal"><div class="pp-modal-box">
+				<h3>Book an appointment</h3><small style="color:var(--hp-muted)">${["Choose a doctor", "Pick date & time", "Confirm"][state.step - 1]}</small>
+				<div class="pp-steps">${[1, 2, 3].map((n) => `<div class="${n <= state.step ? "on" : ""}"></div>`).join("")}</div>
+				${body}
+				<div class="pp-modal-foot"><button class="hp-btn hp-btn-light" id="bk-back">${state.step === 1 ? "Close" : "Back"}</button>
+				<button class="hp-btn hp-btn-primary" id="bk-next" ${(state.step === 1 && !state.doctor) || (state.step === 2 && !state.time) ? "disabled" : ""}>${state.step === 3 ? "Request appointment" : "Continue"}</button></div>
+			</div></div>`;
+			$(".pp-modal", root).onclick = (e) => e.target.classList.contains("pp-modal") && close();
+			$("#bk-dept", root) && ($("#bk-dept", root).onchange = (e) => { state.dept = e.target.value; state.doctor = null; draw(); });
+			root.querySelectorAll("[data-doc]").forEach((el) => (el.onclick = () => { state.doctor = el.dataset.doc; draw(); }));
+			$("#bk-date", root) && ($("#bk-date", root).onchange = (e) => { state.date = e.target.value; });
+			root.querySelectorAll("[data-slot]").forEach((el) => (el.onclick = () => { state.time = el.dataset.slot; draw(); }));
+			$("#bk-back", root).onclick = () => (state.step === 1 ? close() : (state.step--, draw()));
+			$("#bk-next", root).onclick = async (e) => {
+				if (state.step < 3) { state.step++; return draw(); }
+				e.target.disabled = true;
+				try {
+					const r = await call("request_appointment", { practitioner: state.doctor, appointment_date: state.date,
+						from_time: state.time + ":00", reason: $("#bk-reason", root).value }, true);
+					close(); toast(`Appointment requested · Token ${r.token}`); tab = "appointments"; load();
+				} catch (err) { toast(err.message, false); e.target.disabled = false; }
+			};
+		};
+		draw();
+	}
+
+	load().catch((err) => ($("#pp-view").innerHTML = `<div class="pp-card pp-empty"><div>⚠️</div>${esc(err.message)}</div>`));
+})();
+</script>
+{% endblock %}

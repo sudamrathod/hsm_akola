@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2026-11-21 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sex",
+  "age_from_years",
+  "age_to_years",
+  "low_value",
+  "high_value",
+  "critical_low",
+  "critical_high",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "sex",
+   "fieldtype": "Select",
+   "label": "Sex",
+   "options": "Any\nMale\nFemale",
+   "default": "Any",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "age_from_years",
+   "fieldtype": "Float",
+   "label": "Age From Years",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "age_to_years",
+   "fieldtype": "Float",
+   "label": "Age To Years",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "low_value",
+   "fieldtype": "Float",
+   "label": "Low Value",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "high_value",
+   "fieldtype": "Float",
+   "label": "High Value",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "critical_low",
+   "fieldtype": "Float",
+   "label": "Critical Low",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "critical_high",
+   "fieldtype": "Float",
+   "label": "Critical High",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HMS Laboratory Masters",
+ "name": "HMS Lab Reference Range",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}
